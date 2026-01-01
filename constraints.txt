@@ -1,0 +1,103 @@
+
+SQL> create table department
+  2  (
+  3  dept_id number(3) primary key,
+  4  dept_name varchar2(20) not null
+  5  );
+
+Table created.
+
+SQL> create table student
+  2  (
+  3  regno number(5) primary key,
+  4  sname varchar2(20),
+  5  dept_id number(3),
+  6  foreign key(dept_id) references department(dept_id)
+  7  );
+
+Table created.
+
+SQL> INSERT INTO DEPARTMENT VALUES (10, 'CSE');
+
+1 row created.
+
+SQL> INSERT INTO DEPARTMENT VALUES (20, 'ECE');
+
+1 row created.
+
+SQL> INSERT INTO DEPARTMENT VALUES (30, 'EEE');
+
+1 row created.
+
+SQL> INSERT INTO STUDENT VALUES (101, 'Ravi', 10);
+
+1 row created.
+
+SQL> INSERT INTO STUDENT VALUES (102, 'Sita', 20);
+
+1 row created.
+
+SQL> INSERT INTO STUDENT VALUES (103, 'Kiran', 10);
+
+1 row created.
+
+SQL> select * from student;
+
+     REGNO SNAME                   DEPT_ID
+---------- -------------------- ----------
+       101 Ravi                         10
+       102 Sita                         20
+       103 Kiran                        10
+
+SQL> select * from department;
+
+   DEPT_ID DEPT_NAME
+---------- --------------------
+        10 CSE
+        20 ECE
+        30 EEE
+
+SQL> delete from student where regno=102;
+
+1 row deleted.
+
+SQL> delete from student where dept_id=10;
+
+2 rows deleted.
+
+SQL> delete from department where dept_id=10;
+
+1 row deleted.
+
+SQL> alter table student add marks number(3);
+
+Table altered.
+
+SQL> alter table student add constraint mrk check(marks between 0 and 100);
+
+Table altered.
+
+SQL> alter table student add branch varchar2(10) default 'CSE';
+
+Table altered.
+
+SQL> ALTER TABLE STUDENT MODIFY branch DEFAULT 'EEE';
+
+Table altered.
+
+
+SQL> alter table student drop constraint mrk;
+
+Table altered.
+
+SQL> SELECT * FROM STUDENT;
+
+no rows selected
+
+SQL> UPDATE STUDENT SET dept_id = 20 WHERE sname = 'Kiran';
+
+0 rows updated.
+
+SQL> DELETE FROM STUDENT WHERE dept_id = 30;
+
+0 rows deleted.
