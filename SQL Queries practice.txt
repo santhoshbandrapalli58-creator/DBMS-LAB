@@ -1,0 +1,98 @@
+
+SQL> CREATE TABLE dept (
+  2      deptno NUMBER(2) PRIMARY KEY,
+  3      dname  VARCHAR2(14),
+  4      loc    VARCHAR2(13)
+  5  );
+
+Table created.
+
+SQL>
+SQL> CREATE TABLE emp (
+  2      empno    NUMBER(4) PRIMARY KEY,
+  3      ename    VARCHAR2(10),
+  4      job      VARCHAR2(9),
+  5      mgr      NUMBER(4),
+  6      hiredate DATE,
+  7      sal      NUMBER(7,2),
+  8      comm     NUMBER(7,2),
+  9      deptno   NUMBER(2),
+ 10      CONSTRAINT fk_deptno FOREIGN KEY (deptno)
+ 11      REFERENCES dept(deptno)
+ 12  );
+
+Table created.
+
+SQL> INSERT INTO dept VALUES (10, 'ACCOUNTING', 'NEW YORK');
+
+1 row created.
+
+SQL> INSERT INTO dept VALUES (20, 'RESEARCH', 'DALLAS');
+
+1 row created.
+
+SQL> INSERT INTO dept VALUES (30, 'SALES', 'CHICAGO');
+
+1 row created.
+
+SQL> INSERT INTO dept VALUES (40, 'OPERATIONS', 'BOSTON');
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7839, 'KING', 'PRESIDENT', NULL, DATE '1981-11-17', 5000, NULL, 10);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7698, 'BLAKE', 'MANAGER', 7839, DATE '1981-05-01', 2850, NULL, 30);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7782, 'CLARK', 'MANAGER', 7839, DATE '1981-06-09', 2450, NULL, 10);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7566, 'JONES', 'MANAGER', 7839, DATE '1981-04-02', 2975, NULL, 20);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7788, 'SCOTT', 'ANALYST', 7566, DATE '1987-07-13', 3000, NULL, 20);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7902, 'FORD', 'ANALYST', 7566, DATE '1981-12-03', 3000, NULL, 20);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7369, 'SMITH', 'CLERK', 7902, DATE '1980-12-17', 800, NULL, 20);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7499, 'ALLEN', 'SALESMAN', 7698, DATE '1981-02-20', 1600, 300, 30);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7521, 'WARD', 'SALESMAN', 7698, DATE '1981-02-22', 1250, 500, 30);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7654, 'MARTIN', 'SALESMAN', 7698, DATE '1981-09-28', 1250, 1400, 30);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7844, 'TURNER', 'SALESMAN', 7698, DATE '1981-09-08', 1500, 0, 30);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7876, 'ADAMS', 'CLERK', 7788, DATE '1987-05-23', 1100, NULL, 20);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7900, 'JAMES', 'CLERK', 7698, DATE '1981-12-03', 950, NULL, 30);
+
+1 row created.
+
+SQL> INSERT INTO emp VALUES (7934, 'MILLER', 'CLERK', 7782, DATE '1982-01-23', 1300, NULL, 10);
+
+1 row created.
+
+SQL>
